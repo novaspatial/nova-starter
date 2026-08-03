@@ -1,0 +1,24 @@
+import { Container } from '@/components/layout/Container'
+import { FadeIn } from '@/components/ui/FadeIn'
+import { Button } from '@/components/ui/Button'
+
+export default function NotFound() {
+  return (
+    <Container className="flex h-full items-center pt-24 sm:pt-32 lg:pt-40">
+      <FadeIn className="mx-auto flex w-full max-w-xl flex-col items-center text-center">
+        <p className="font-display text-4xl font-semibold text-ink sm:text-5xl">
+          404
+        </p>
+        <h1 className="mt-4 font-display text-2xl font-semibold text-ink">
+          Page not found
+        </h1>
+        <p className="mt-2 text-sm text-ink-subtle">
+          Sorry, we couldn’t find the page you’re looking for.
+        </p>
+        <div className="mt-8">
+          <Button href="/">Go to the home page</Button>
+        </div>
+      </FadeIn>
+    </Container>
+  )
+}

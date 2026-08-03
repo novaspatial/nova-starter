@@ -1,0 +1,372 @@
+/* ============================================================================
+ * nova-starter design tokens.
+ *
+ * THREE SECTIONS. A rebrand touches SECTION 1 ONLY.
+ *
+ *   1. RAW RAMPS        — two color ramps (brand + neutral), an accent ramp,
+ *                         and the type scale. These are the only literal
+ *                         colors in the repo. Swap them and both modes
+ *                         rebrand.
+ *   2. @theme           — the LIGHT semantic map. Every value is a var()
+ *                         pointing into section 1. Generates the utilities
+ *                         (bg-surface, ring-hairline, text-ink-muted, …).
+ *   3. .dark            — the DARK semantic map. Same names, different rungs
+ *                         of the same ramps. Overrides the variables that
+ *                         @theme emitted; every utility follows automatically.
+ *
+ * Rule for sections 2 and 3: NO LITERAL COLORS. If you are typing a hex here,
+ * it belongs in section 1. (#fff / #000 are permitted — they are the alpha
+ * blend base for glass and overlays, not brand colors. CI enforces this.)
+ * ==========================================================================*/
+
+/* ============================================================================
+ * SECTION 1 — RAW RAMPS. Rebrand here.
+ * ==========================================================================*/
+
+@theme static {
+  /* --- Brand ramp. Default = Tailwind violet. Swap all 11 to rebrand. ----- */
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+  --color-brand-950: #2e1065;
+
+  /* --- Accent ramp: the gradient's second stop + the mesh's warm end.
+         Default = Tailwind purple. Set equal to the brand ramp for a
+         monochromatic brand. ------------------------------------------------ */
+  --color-accent-200: #f5d0fe;
+  --color-accent-300: #d8b4fe;
+  --color-accent-400: #c084fc;
+  --color-accent-500: #a855f7;
+  --color-accent-800: #6b21a8;
+  --color-accent-900: #581c87;
+  --color-accent-950: #3b0764;
+
+  /* --- Brand deep: the darker-than-950 rung the CTA gradient darkens into
+         on light-mode hover. ------------------------------------------------ */
+  --color-brand-1000: #1e0b45;
+
+  /* --- Status hues (raw). The semantic maps pick per-mode rungs: dark text
+         needs the pale 300s, light text the deep 700s. ---------------------- */
+  --color-red-300: #fda4af;
+  --color-red-500: #f43f5e;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-green-300: #6ee7b7;
+  --color-green-500: #10b981;
+  --color-green-600: #059669;
+  --color-green-700: #047857;
+  --color-amber-300: #fcd34d;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+
+  /* --- Mesh endpoints: the cool (indigo) and warm (fuchsia) ends of the
+         background mesh, which deliberately stretch one hue beyond the
+         brand/accent ramps on both sides. ----------------------------------- */
+  --color-mesh-cool-200: #c7d2fe;
+  --color-mesh-cool-300: #a5b4fc;
+  --color-mesh-cool-950: #1e1b4b;
+  --color-mesh-warm-300: #f0abfc;
+  --color-mesh-warm-950: #4a044e;
+  --color-mesh-deep-1: #1e1a5e;
+  --color-mesh-deep-2: #321466;
+  --color-mesh-deep-3: #3d1260;
+  --color-mesh-deep-4: #4e0e52;
+
+  /* --- Neutral ramp. Default = Tailwind zinc. Swap to slate/stone/gray. --- */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e4e4e7;
+  --color-neutral-300: #d4d4d8;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-500: #71717a;
+  --color-neutral-600: #52525b;
+  --color-neutral-700: #3f3f46;
+  --color-neutral-800: #27272a;
+  --color-neutral-900: #18181b;
+  --color-neutral-950: #09090b;
+
+  /* --- Type scale ------------------------------------------------------------
+   * `--text-*: initial` is DELIBERATE: it deletes Tailwind's font-size scale
+   * so the ramp below is the whole truth. The display end is tightened
+   * (5xl 2.5rem vs stock 3rem) so heroes fit at the `nav` breakpoint, and
+   * sm/base leading is loosened for long-form reading. Redeclaring all 13
+   * also version-locks the ramp: a Tailwind minor cannot silently move your
+   * headings. Retune here; do not sprinkle text-[…] at call sites.
+   * -------------------------------------------------------------------------*/
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 2.5rem;
+  --text-5xl--line-height: 3rem;
+  --text-6xl: 3rem;
+  --text-6xl--line-height: 3.5rem;
+  --text-7xl: 4rem;
+  --text-7xl--line-height: 4.5rem;
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1;
+
+  /* --- Structure ---------------------------------------------------------- */
+  --breakpoint-nav: 68.75rem;
+  --breakpoint-3xl: 87.5rem;
+  --radius-4xl: 2.5rem;
+
+  --font-sans:
+    var(--font-brand), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-display:
+    var(--font-brand), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-display--font-variation-settings: 'wdth' 125;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-border-flow: border-flow 4s linear infinite;
+  --animate-nav-highlight: nav-highlight 3s ease-in-out infinite;
+  --animate-nav-highlight-bg: nav-highlight-bg 3s ease-in-out infinite;
+  --animate-gradient-shimmer: gradient-shimmer 4s ease-in-out infinite;
+  --animate-hero-glow: hero-glow 3s ease-in-out infinite;
+}
+
+/* ============================================================================
+ * SECTION 2 — LIGHT semantic map. No literals.
+ * ==========================================================================*/
+
+@theme static {
+  /* --- Canvas & surfaces ---------------------------------------------------
+   * Light canvas is neutral-100, not white, so white surfaces have somewhere
+   * to rise to. The entire light-mode luminance budget between canvas and a
+   * fully opaque white card is small — the ring and the shadow carry the
+   * elevation story. See --shadow-lift below.
+   * ------------------------------------------------------------------------*/
+  --color-canvas: var(--color-neutral-100);
+  --color-canvas-inset: var(--color-neutral-200);
+
+  --color-surface: --alpha(#fff / 70%);
+  --color-surface-hover: --alpha(#fff / 100%);
+  --color-surface-subtle: --alpha(#fff / 45%);
+  --color-surface-strong: --alpha(#fff / 90%);
+  --color-surface-strong-hover: --alpha(#fff / 100%);
+  --color-surface-sunken: --alpha(var(--color-neutral-950) / 4%);
+  --color-surface-popover: --alpha(#fff / 98%);
+  --color-overlay: --alpha(var(--color-neutral-900) / 45%);
+
+  /* The always-dark island: the floating navbar, its popover, and anything
+     that must sit legibly over media. Identical in BOTH modes — .dark does
+     not override these. */
+  --color-surface-inverse: var(--color-neutral-800);
+  --color-surface-inverse-hover: var(--color-neutral-700);
+  --color-surface-inverse-deep: var(--color-neutral-900);
+  --color-hairline-inverse: --alpha(#fff / 10%);
+  --color-ink-inverse: var(--color-neutral-200);
+  --color-ink-inverse-strong: #fff;
+
+  /* --- Hairlines: border-*, ring-*, divide-* ------------------------------ */
+  --color-hairline: --alpha(var(--color-neutral-950) / 10%);
+  --color-hairline-strong: --alpha(var(--color-neutral-950) / 18%);
+  --color-hairline-subtle: --alpha(var(--color-neutral-950) / 6%);
+
+  /* --- Ink ------------------------------------------------------------------
+   * ink-faint is ~4:1 on the light canvas — PLACEHOLDER AND DISABLED ONLY.
+   * Never body copy. Use ink-subtle for the smallest real text.
+   * ------------------------------------------------------------------------*/
+  --color-ink: var(--color-neutral-900);
+  --color-ink-muted: var(--color-neutral-700);
+  --color-ink-subtle: var(--color-neutral-600);
+  --color-ink-faint: var(--color-neutral-500);
+  --color-ink-on-brand: #fff;
+
+  /* --- Brand ---------------------------------------------------------------
+   * brand-text crosses the ramp between modes: 700 in light, 300 in dark —
+   * 300 is unreadable on white and 700 on near-black.
+   * ------------------------------------------------------------------------*/
+  --color-brand: var(--color-brand-600);
+  --color-brand-text: var(--color-brand-700);
+  --color-brand-tint: --alpha(var(--color-brand-600) / 9%);
+  --color-brand-tint-hover: --alpha(var(--color-brand-600) / 15%);
+  --color-brand-ring: --alpha(var(--color-brand-600) / 22%);
+  --color-brand-ring-hover: --alpha(var(--color-brand-600) / 40%);
+  --color-brand-on-inverse: var(--color-brand-400);
+  --color-focus: var(--color-brand-600);
+
+  /* --- Status ------------------------------------------------------------- */
+  --color-danger: var(--color-red-700);
+  --color-danger-tint: --alpha(var(--color-red-600) / 10%);
+  --color-success: var(--color-green-700);
+  --color-success-tint: --alpha(var(--color-green-600) / 10%);
+  --color-warning: var(--color-amber-700);
+  --color-warning-tint: --alpha(var(--color-amber-600) / 10%);
+
+  /* --- Background mesh (GridPattern + RootLayout) --------------------------
+   * Light uses the PALE end of the same hues and a much higher block opacity:
+   * a pale tint at dark-mode opacity over a light canvas is invisible.
+   * ------------------------------------------------------------------------*/
+  --color-grid-static-1: var(--color-mesh-cool-200);
+  --color-grid-static-2: var(--color-brand-200);
+  --color-grid-static-3: var(--color-accent-200);
+  --color-grid-hover-1: var(--color-mesh-cool-300);
+  --color-grid-hover-2: var(--color-brand-300);
+  --color-grid-hover-3: var(--color-accent-300);
+  --color-grid-hover-4: var(--color-mesh-warm-300);
+  --color-mesh-fill: --alpha(var(--color-brand-500) / 10%);
+  --color-mesh-stroke: --alpha(var(--color-brand-600) / 16%);
+
+  /* --- Media ---------------------------------------------------------------- */
+  --color-media-backdrop: var(--color-neutral-200);
+  --color-media-skeleton: var(--color-neutral-300);
+
+  /* --- Elevation -----------------------------------------------------------
+   * Light: a real neutral drop shadow — the primary elevation cue.
+   * Dark: a brand glow (see .dark), because black-on-black casts nothing.
+   * ------------------------------------------------------------------------*/
+  --shadow-lift-sm: 0 4px 12px -4px --alpha(var(--color-neutral-900) / 14%);
+  --shadow-lift:
+    0 10px 30px -12px --alpha(var(--color-neutral-900) / 18%),
+    0 2px 6px -2px --alpha(var(--color-neutral-900) / 8%);
+  --shadow-lift-lg:
+    0 24px 60px -18px --alpha(var(--color-neutral-900) / 22%),
+    0 4px 10px -4px --alpha(var(--color-neutral-900) / 8%);
+  --shadow-popover: 0 20px 50px -14px --alpha(var(--color-neutral-900) / 22%);
+}
+
+/* Non-utility tokens: mode switches that are values, not colors. */
+:root {
+  --grid-block-opacity: 0.55;
+  --hero-glow-shadow: none;
+  --hero-glow-shadow-mid: none;
+  --logo-glow-opacity: 0.25;
+  --heading-shadow: none;
+  --backdrop-blur-glass: 8px;
+
+  /* The brand gradient is an image, not a color, so it lives outside @theme
+     and is consumed by @utility brand-gradient. DELIBERATE: the gradient is
+     the SAME dark fill in both modes — a dark CTA on a light page is a
+     normal, strong pattern, and it keeps the white shimmer sweep and white
+     label working unchanged. Only the HOVER direction flips: in dark the
+     pill brightens, in light it darkens — both move AWAY from the canvas. */
+  --gradient-brand: linear-gradient(
+    to right,
+    var(--color-brand-950),
+    var(--color-accent-900),
+    var(--color-brand-950)
+  );
+  --gradient-brand-hover: linear-gradient(
+    to right,
+    var(--color-brand-1000),
+    var(--color-accent-950),
+    var(--color-brand-1000)
+  );
+  --gradient-brand-soft: linear-gradient(
+    to bottom right,
+    --alpha(var(--color-brand-900) / 80%),
+    --alpha(var(--color-brand-800) / 80%),
+    --alpha(var(--color-accent-900) / 80%)
+  );
+}
+
+/* ============================================================================
+ * SECTION 3 — DARK semantic map. Same names, different rungs. No literals.
+ * ==========================================================================*/
+
+.dark {
+  --color-canvas: var(--color-neutral-950);
+  --color-canvas-inset: var(--color-neutral-900);
+
+  --color-surface: --alpha(#fff / 3%);
+  --color-surface-hover: --alpha(#fff / 6%);
+  --color-surface-subtle: --alpha(#fff / 2%);
+  --color-surface-strong: --alpha(#fff / 5%);
+  --color-surface-strong-hover: --alpha(#fff / 10%);
+  --color-surface-sunken: --alpha(var(--color-neutral-950) / 60%);
+  --color-surface-popover: --alpha(var(--color-neutral-950) / 95%);
+  --color-overlay: --alpha(#000 / 80%);
+
+  /* surface-inverse / ink-inverse / hairline-inverse are NOT overridden:
+     the nav island is the same dark chrome in both modes, by design. */
+
+  --color-hairline: --alpha(#fff / 10%);
+  --color-hairline-strong: --alpha(#fff / 20%);
+  --color-hairline-subtle: --alpha(#fff / 5%);
+
+  --color-ink: #fff;
+  --color-ink-muted: var(--color-neutral-300);
+  --color-ink-subtle: var(--color-neutral-400);
+  --color-ink-faint: var(--color-neutral-500);
+
+  --color-brand: var(--color-brand-500);
+  --color-brand-text: var(--color-brand-300);
+  --color-brand-tint: --alpha(var(--color-brand-500) / 10%);
+  --color-brand-tint-hover: --alpha(var(--color-brand-500) / 20%);
+  --color-brand-ring: --alpha(var(--color-brand-400) / 30%);
+  --color-brand-ring-hover: --alpha(var(--color-brand-300) / 50%);
+  --color-focus: var(--color-brand-500);
+
+  --color-danger: var(--color-red-300);
+  --color-danger-tint: --alpha(var(--color-red-500) / 10%);
+  --color-success: var(--color-green-300);
+  --color-success-tint: --alpha(var(--color-green-500) / 10%);
+  --color-warning: var(--color-amber-300);
+  --color-warning-tint: --alpha(var(--color-amber-500) / 10%);
+
+  --color-grid-static-1: var(--color-mesh-cool-950);
+  --color-grid-static-2: var(--color-brand-950);
+  --color-grid-static-3: var(--color-mesh-warm-950);
+  --color-grid-hover-1: var(--color-mesh-deep-1);
+  --color-grid-hover-2: var(--color-mesh-deep-2);
+  --color-grid-hover-3: var(--color-mesh-deep-3);
+  --color-grid-hover-4: var(--color-mesh-deep-4);
+  --color-mesh-fill: --alpha(var(--color-brand-500) / 5%);
+  --color-mesh-stroke: --alpha(var(--color-accent-500) / 10%);
+
+  --color-media-backdrop: var(--color-neutral-900);
+  --color-media-skeleton: var(--color-neutral-800);
+
+  --shadow-lift-sm: 0 8px 20px -8px --alpha(var(--color-brand-500) / 20%);
+  --shadow-lift: 0 18px 40px -14px --alpha(var(--color-brand-500) / 28%);
+  --shadow-lift-lg: 0 30px 70px -20px --alpha(var(--color-brand-500) / 35%);
+  --shadow-popover: 0 20px 50px -14px --alpha(#000 / 65%);
+
+  --grid-block-opacity: 0.12;
+  --hero-glow-shadow: 0 0 6px --alpha(var(--color-brand-500) / 30%);
+  --hero-glow-shadow-mid: 0 0 12px --alpha(var(--color-brand-500) / 50%);
+  --logo-glow-opacity: 0.6;
+  --heading-shadow: 0 1px 3px --alpha(#000 / 50%);
+  --backdrop-blur-glass: 4px;
+
+  --gradient-brand-hover: linear-gradient(
+    to right,
+    var(--color-brand-900),
+    var(--color-accent-800),
+    var(--color-brand-900)
+  );
+}
+
+/* Native form controls, scrollbars, and the UA color-scheme heuristic. */
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}

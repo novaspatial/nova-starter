@@ -1,0 +1,211 @@
+.typography {
+  color: var(--color-ink-muted);
+  font-size: var(--text-xl);
+  /* ~1.7 leading for long-form reading (overridden locally; the global
+     --text-xl--line-height token is used elsewhere and left untouched). */
+  line-height: 2.125rem;
+
+  --shiki-color-text: var(--color-ink);
+  --shiki-color-background: var(--color-canvas-inset);
+  --shiki-token-constant: var(--color-ink-muted);
+  --shiki-token-string: var(--color-ink-subtle);
+  --shiki-token-comment: var(--color-ink-faint);
+  --shiki-token-keyword: var(--color-ink-subtle);
+  --shiki-token-parameter: var(--color-ink-subtle);
+  --shiki-token-function: var(--color-ink-muted);
+  --shiki-token-string-expression: var(--color-ink-muted);
+  --shiki-token-punctuation: var(--color-ink-subtle);
+
+  :where(.typography > *) {
+    margin-top: --spacing(6);
+    margin-bottom: --spacing(6);
+  }
+
+  /* Headings */
+  :where(h2) {
+    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-display);
+    font-variation-settings: var(--font-display--font-variation-settings);
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+    margin-top: --spacing(20);
+    color: var(--color-ink);
+  }
+
+  :where(h3) {
+    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-display);
+    font-variation-settings: var(--font-display--font-variation-settings);
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    margin-top: --spacing(10);
+    color: var(--color-ink);
+  }
+
+  :where(h2 + h3) {
+    margin-top: 0;
+  }
+
+  /* Lists */
+  :where(ul, ol) {
+    padding-left: 1.5rem;
+  }
+
+  :where(ul) {
+    list-style-type: disc;
+  }
+
+  :where(ol) {
+    list-style-type: decimal;
+  }
+
+  :where(li) {
+    padding-left: --spacing(3);
+    margin-top: --spacing(6);
+  }
+
+  :where(li)::marker {
+    color: var(--color-ink-faint);
+  }
+
+  :where(li > *),
+  :where(li li) {
+    margin-top: --spacing(4);
+  }
+
+  :where(ol > li)::marker {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Tables */
+  :where(table) {
+    width: 100%;
+    text-align: left;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  :where(th) {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  :where(thead th) {
+    padding-bottom: --spacing(6);
+    border-bottom: 1px solid var(--color-hairline-strong);
+  }
+
+  :where(td) {
+    vertical-align: top;
+    padding-top: --spacing(6);
+    padding-bottom: --spacing(6);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  :where(:is(th, td):not(:last-child)) {
+    padding-right: --spacing(6);
+  }
+
+  /* Code blocks */
+  :where(pre) {
+    display: flex;
+    background-color: var(--color-canvas-inset);
+    border-radius: var(--radius-4xl);
+    overflow-x: auto;
+    margin-top: --spacing(10);
+    margin-bottom: --spacing(10);
+    margin-left: calc(-1 * (--spacing(6)));
+    margin-right: calc(-1 * (--spacing(6)));
+
+    @media (width >= theme(--breakpoint-sm)) {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  :where(pre code) {
+    flex: none;
+    padding: --spacing(8) --spacing(6);
+    font-size: var(--text-base);
+    line-height: --spacing(8);
+    color: var(--color-ink);
+
+    @media (width >= theme(--breakpoint-sm)) {
+      padding: --spacing(10);
+    }
+  }
+
+  /* <hr> */
+  :where(hr) {
+    border-color: var(--color-hairline);
+    margin-top: --spacing(24);
+    margin-bottom: --spacing(24);
+  }
+
+  /* Inline text */
+  :where(a) {
+    color: var(--color-brand-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+    text-decoration-skip-ink: none;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  :where(strong) {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+  }
+
+  /* Blockquotes */
+  :where(blockquote) {
+    border-left: 2px solid var(--color-brand);
+    padding-left: --spacing(6);
+    margin-top: --spacing(10);
+    margin-bottom: --spacing(10);
+    font-style: italic;
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    color: var(--color-ink-subtle);
+  }
+
+  :where(blockquote p:first-of-type) {
+    margin-top: 0;
+  }
+
+  :where(blockquote p:last-of-type) {
+    margin-bottom: 0;
+  }
+
+  :where(code:not(pre code)) {
+    font-size: calc(18 / 20 * 1em);
+    font-weight: var(--font-weight-semibold);
+
+    &::before,
+    &::after {
+      content: '`';
+    }
+  }
+
+  :where(h2 code, h3 code) {
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* Figures */
+  :where(figure) {
+    margin-top: --spacing(32);
+    margin-bottom: --spacing(32);
+  }
+
+  /* Spacing overrides */
+  :where(.typography:first-child > :first-child),
+  :where(li > :first-child) {
+    margin-top: 0 !important;
+  }
+
+  :where(.typography:last-child > :last-child),
+  :where(li > :last-child) {
+    margin-bottom: 0 !important;
+  }
+}

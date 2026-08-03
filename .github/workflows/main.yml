@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - run: npm ci
+
+      # Token guard: every color in a component must come from the semantic
+      # token layer. A literal palette class is a hole in one of the themes.
+      - name: Token guard (no literal palette classes in components)
+        run: |
+          if grep -rnE 'bg-white/|ring-white/|border-white/|text-white/|text-zinc-|bg-zinc-|violet-|purple-' src --include='*.tsx' --include='*.ts'; then
+            echo '::error::Literal palette class found — use the semantic tokens in src/styles/theme.css'
+            exit 1
+          fi
+
+      # Hex guard: sections 2 and 3 of theme.css must contain no literal
+      # colors (#fff/#000 excepted — they are alpha-blend bases, not brand).
+      - name: Hex guard (semantic sections of theme.css are literal-free)
+        run: |
+          if awk '/SECTION 2/,0' src/styles/theme.css | grep -nE '#[0-9a-fA-F]{3,8}\b' | grep -vE '#fff\b|#000\b'; then
+            echo '::error::Literal color in a semantic section — raw values belong in SECTION 1 of theme.css'
+            exit 1
+          fi
+
+      - run: npm run lint
+
+      - run: npx vitest run
+
+      - run: npm run build

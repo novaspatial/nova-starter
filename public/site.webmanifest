@@ -1,0 +1,8 @@
+{
+  "name": "Acme",
+  "short_name": "Acme",
+  "icons": [],
+  "theme_color": "#09090b",
+  "background_color": "#09090b",
+  "display": "standalone"
+}

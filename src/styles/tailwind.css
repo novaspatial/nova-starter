@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import './typography.css' layer(components);
+
+/* `dark:` utilities key on the `.dark` class the theme init script sets on
+   <html>. `:where()` keeps specificity at 0 so a later plain utility always
+   wins. Most components never need `dark:` — the semantic tokens flip. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - 3.5rem));
+  }
+}
+
+/* Registered so the conic-gradient border angle can animate. Consumers pair
+   `animate-border-flow` with an inline
+   `conic-gradient(from var(--border-angle, 0deg), …)` — see GradientBorder. */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-flow {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@keyframes nav-highlight {
+  0%,
+  100% {
+    color: var(--color-ink-inverse-strong);
+    text-shadow: 0 0 8px --alpha(var(--color-brand-500) / 60%);
+  }
+  50% {
+    color: var(--color-brand-300);
+    text-shadow:
+      0 0 20px --alpha(var(--color-brand-500) / 90%),
+      0 0 40px --alpha(var(--color-brand-500) / 40%);
+  }
+}
+
+@keyframes nav-highlight-bg {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes gradient-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* The halo is a mode token: it resolves to `none` in light, where a glow
+   behind dark gradient text reads as mud. The background-position sweep
+   still animates in both modes. */
+@keyframes hero-glow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+    text-shadow: var(--hero-glow-shadow);
+  }
+  50% {
+    background-position: 100% 50%;
+    text-shadow: var(--hero-glow-shadow-mid);
+  }
+}
+
+/*
+ * Reduced-motion: neutralize the always-on, looping keyframe animations so
+ * nothing animates indefinitely for users who ask for less motion. `none`
+ * (not a near-zero duration) is used deliberately — it leaves each element in
+ * its static initial state (e.g. the marquee row stays in view instead of
+ * jumping to its off-screen end frame). Framer Motion's scroll/hover reveals
+ * are handled separately via useReducedMotion(); functional `animate-spin`
+ * loading indicators are intentionally left running.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-border-flow,
+  .animate-nav-highlight,
+  .animate-nav-highlight-bg,
+  .animate-gradient-shimmer,
+  .animate-hero-glow,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+@utility pause {
+  animation-play-state: paused;
+}
+
+/* The signature CTA fill. Split from its hover state so static consumers
+   (Badge) can use the fill without inheriting a hover transition. */
+@utility brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+@utility brand-gradient-hover {
+  &:hover {
+    background-image: var(--gradient-brand-hover);
+  }
+}
+
+@utility brand-gradient-soft {
+  background-image: var(--gradient-brand-soft);
+}
+
+/* The glass recipe. Blur strength is a mode token: light mode blurs harder
+   because there is less contrast behind the card to smear. */
+@utility glass {
+  background-color: var(--color-surface);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+}
+
+/* Vertical rhythm between landing-page sections. One utility instead of a
+   literal `mt-24 sm:mt-32 lg:mt-40` re-typed at every section. */
+@utility section-gap {
+  margin-top: --spacing(20);
+  @media (width >= theme(--breakpoint-sm)) {
+    margin-top: --spacing(28);
+  }
+  @media (width >= theme(--breakpoint-lg)) {
+    margin-top: --spacing(36);
+  }
+  @media (width >= theme(--breakpoint-3xl)) {
+    margin-top: --spacing(44);
+  }
+}
+
+@utility section-gap-y {
+  margin-top: --spacing(20);
+  margin-bottom: --spacing(20);
+  @media (width >= theme(--breakpoint-sm)) {
+    margin-top: --spacing(28);
+    margin-bottom: --spacing(28);
+  }
+  @media (width >= theme(--breakpoint-lg)) {
+    margin-top: --spacing(36);
+    margin-bottom: --spacing(36);
+  }
+  @media (width >= theme(--breakpoint-3xl)) {
+    margin-top: --spacing(44);
+    margin-bottom: --spacing(44);
+  }
+}
+
+@utility themed-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-ring-hover) var(--color-surface-strong);
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: var(--color-surface-strong);
+    border-radius: 9999px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-brand-ring-hover);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-brand);
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
