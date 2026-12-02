@@ -14,7 +14,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
+          node-version: '24.x'
           cache: 'npm'
 
       - run: npm ci
@@ -36,6 +36,8 @@ jobs:
             echo '::error::Literal color in a semantic section — raw values belong in SECTION 1 of theme.css'
             exit 1
           fi
+
+      - run: npm run format:check
 
       - run: npm run lint
 
