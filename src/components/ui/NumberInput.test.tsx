@@ -20,7 +20,9 @@ function Harness({ initial = '', max }: { initial?: string; max?: number }) {
 describe('NumberInput stepper', () => {
   test('decrease from 5 goes to 4', () => {
     render(<Harness initial="5" />)
-    fireEvent.click(screen.getByRole('button', { name: 'Decrease percent off' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Decrease percent off' }),
+    )
     expect(screen.getByRole('spinbutton')).toHaveValue(4)
   })
 

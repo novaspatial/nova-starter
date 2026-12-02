@@ -67,8 +67,7 @@ export default async function BlogPage() {
       <Section>
         <SectionHeader level={1} eyebrow="Blog" title="Notes on shipping">
           Field notes from building this template — the token system, the
-          theming model, and the decisions that keep a rebrand down to one
-          file.
+          theming model, and the decisions that keep a rebrand down to one file.
         </SectionHeader>
       </Section>
 

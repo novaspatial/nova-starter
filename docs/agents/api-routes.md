@@ -34,17 +34,17 @@ Every handler is gated by an auth guard first (see `auth-and-rls.md`) and valida
 
 One canonical meaning per code, repo-wide — never improvise:
 
-| Code | Meaning |
-| --- | --- |
-| `400` | Validation failure: malformed body, illegal field value, illegal state transition |
-| `401` | Unauthenticated: no session, or the session failed verification |
+| Code  | Meaning                                                                                           |
+| ----- | ------------------------------------------------------------------------------------------------- |
+| `400` | Validation failure: malformed body, illegal field value, illegal state transition                 |
+| `401` | Unauthenticated: no session, or the session failed verification                                   |
 | `402` | Payment required — a domain gate, e.g. a client tries to upload assets before their order is paid |
-| `403` | Wrong role: authenticated, but this user may not do this |
-| `404` | Not found — including "exists but not visible to you"; do not leak existence with a 403 |
-| `409` | Conflict: a concurrent status change lost a CAS race, or a duplicate slug |
-| `429` | Rate limit exceeded |
-| `500` | Server misconfiguration: a required secret or env var is missing |
-| `503` | A backing service (database, storage) is unreachable |
+| `403` | Wrong role: authenticated, but this user may not do this                                          |
+| `404` | Not found — including "exists but not visible to you"; do not leak existence with a 403           |
+| `409` | Conflict: a concurrent status change lost a CAS race, or a duplicate slug                         |
+| `429` | Rate limit exceeded                                                                               |
+| `500` | Server misconfiguration: a required secret or env var is missing                                  |
+| `503` | A backing service (database, storage) is unreachable                                              |
 
 Error responses always carry the same body shape: `{ error: string }`. Human-readable, no stack traces, no internal identifiers.
 
@@ -89,6 +89,6 @@ try {
 return NextResponse.json({ ok: true })
 ```
 
-Corollary: when a side effect *must* eventually happen (e.g. finalizing a consumed discount after a payment), let the caller's retry loop be the durable finalizer — return a `500` so the upstream (a webhook queue, a poller) retries, and make the operation idempotent so replays are safe.
+Corollary: when a side effect _must_ eventually happen (e.g. finalizing a consumed discount after a payment), let the caller's retry loop be the durable finalizer — return a `500` so the upstream (a webhook queue, a poller) retries, and make the operation idempotent so replays are safe.
 
 > **Not wired in this template — implement when needed.** This starter ships no `/api` routes and no backend. When a feature needs one, create `src/app/api/<name>/route.ts` following the shape above, gate it per `auth-and-rls.md`, pick clients per `data-layer.md`, and test it per `testing.md`.

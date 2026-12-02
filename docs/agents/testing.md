@@ -8,7 +8,7 @@ Vitest + jsdom + Testing Library, configured and running:
 
 - `vitest.config.ts` — jsdom environment, `globals: true`, the `@` → `src` alias, and a **`server-only` alias stub**: Next.js resolves the `server-only` guard at build time, so under vitest it is aliased to an empty module (`vitest.server-only-stub.ts`) and server-only modules stay importable in tests.
 - `vitest.setup.ts` — jest-dom matchers, plus stubs for `ResizeObserver` (Headless UI needs it) and `IntersectionObserver` (Framer Motion's `whileInView` needs it); jsdom ships neither.
-- Tests are **co-located** `*.test.ts(x)` next to the module they cover — no `__tests__` directory. Cover the happy path *and* the error cases (validation failures, auth failures, unreachable backends).
+- Tests are **co-located** `*.test.ts(x)` next to the module they cover — no `__tests__` directory. Cover the happy path _and_ the error cases (validation failures, auth failures, unreachable backends).
 
 ```bash
 npm test                                   # watch mode
@@ -193,6 +193,6 @@ describe('PATCH /api/projects/[id]', () => {
 })
 ```
 
-Conventions that come with the pattern: only mock the *seam* (the client factory), never intermediate domain modules; if the app grows a globally-used browser client, mock that once in `vitest.setup.ts`, but keep server-client mocks per test file so each test states its own database; external vendors (payments, email, DNS) get their own per-test `vi.mock` the same way.
+Conventions that come with the pattern: only mock the _seam_ (the client factory), never intermediate domain modules; if the app grows a globally-used browser client, mock that once in `vitest.setup.ts`, but keep server-client mocks per test file so each test states its own database; external vendors (payments, email, DNS) get their own per-test `vi.mock` the same way.
 
 > **Not wired in this template — implement when needed.** `src/test/helpers/supabaseMock.ts` does not exist yet because there is no Supabase client to mock. Create it (copy above) in the same change that introduces `src/lib/supabase/` — see `data-layer.md`.

@@ -92,7 +92,11 @@ export function FAQ() {
               </dt>
               <DisclosurePanel as="dd" className="mt-2 pr-8 sm:pr-12">
                 <div className="space-y-2 text-base text-ink-muted">
-                  {typeof faq.answer === 'string' ? <p>{faq.answer}</p> : faq.answer}
+                  {typeof faq.answer === 'string' ? (
+                    <p>{faq.answer}</p>
+                  ) : (
+                    faq.answer
+                  )}
                 </div>
               </DisclosurePanel>
             </Disclosure>

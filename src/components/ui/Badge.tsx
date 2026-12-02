@@ -14,7 +14,8 @@ const sizes = {
 
 const tones = {
   neutral: 'bg-surface-strong text-ink-subtle ring-1 ring-hairline',
-  brand: 'brand-gradient font-semibold text-ink-on-brand ring-1 ring-brand-ring',
+  brand:
+    'brand-gradient font-semibold text-ink-on-brand ring-1 ring-brand-ring',
   success: 'bg-success-tint text-success ring-1 ring-success/20',
   warning: 'bg-warning-tint text-warning ring-1 ring-warning/20',
   danger: 'bg-danger-tint text-danger ring-1 ring-danger/20',

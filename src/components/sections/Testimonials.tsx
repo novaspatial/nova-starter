@@ -45,7 +45,7 @@ export function Testimonials() {
                 &ldquo;{testimonial.quote}&rdquo;
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <span className="brand-gradient-soft flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-ink-on-brand">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full brand-gradient-soft text-sm font-semibold text-ink-on-brand">
                   {testimonial.initials}
                 </span>
                 <span>

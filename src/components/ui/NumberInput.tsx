@@ -59,7 +59,7 @@ export function NumberInput({
         placeholder={placeholder}
         className={clsx(
           controlClassName,
-          'pr-12 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
+          '[appearance:textfield] pr-12 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
         )}
         disabled={disabled}
       />

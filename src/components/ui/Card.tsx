@@ -40,8 +40,8 @@ export function Card({
         radii[radius],
         paddings[padding],
         interactive &&
-          'hover:bg-surface-hover hover:ring-hairline-strong hover:shadow-lift',
-        featured && 'ring-brand-ring shadow-lift-lg',
+          'hover:bg-surface-hover hover:shadow-lift hover:ring-hairline-strong',
+        featured && 'shadow-lift-lg ring-brand-ring',
         className,
       )}
       {...props}

@@ -7,7 +7,7 @@ Error reporting as one thin seam: the vendor stays one import deep, the unconfig
 All error reporting goes through a single module — say `src/lib/observability/report.ts`. Nothing else in the app imports the vendor SDK. Three properties:
 
 - **One import deep.** Swapping vendors (or removing one) is a one-file change; call sites never know who receives the report.
-- **DSN-gated no-op.** With no DSN configured, the SDK's capture calls do nothing and the `console.error` line is what survives — so the wrapper can ship *before* any vendor account exists, and provisioning one later is a pure env-var change, no code.
+- **DSN-gated no-op.** With no DSN configured, the SDK's capture calls do nothing and the `console.error` line is what survives — so the wrapper can ship _before_ any vendor account exists, and provisioning one later is a pure env-var change, no code.
 - **Never throws.** A reporting failure must never become the error the user sees.
 
 ```ts
