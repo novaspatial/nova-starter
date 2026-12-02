@@ -13,29 +13,6 @@
 
 ---
 
-## The problem
-
-Every new product I started re-solved the same problems, and each one cost days:
-
-- **Rebrands touched every file.** Colors were hard-coded as palette classes across dozens of components, so a new brand meant a repo-wide find-and-replace and a week of visual bugs.
-- **Dark mode drifted.** `dark:` variants were bolted on per component and quietly fell out of sync.
-- **The theme flashed** on first load, because the theme was resolved in React after the page had already painted.
-- **Backend patterns were re-invented** each time: who may bypass row-level security, what status code a handler returns, how to roll out a Content Security Policy without breaking production.
-
-nova-starter is the answer I extracted from a production Next.js + Supabase app. <!-- TODO: name the production app and add 1–2 real outcomes (users, uptime, time saved on a rebrand, …) --> It solves each of these problems once, enforces the fix in CI, and documents the rest.
-
-## Results
-
-| Outcome                    | Evidence                                                                                                                                |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Rebrand in one file**    | About 30 color lines in `src/styles/theme.css` re-theme the whole site in both modes, through 65 semantic tokens. No component changes. |
-| **Zero hard-coded colors** | 0 literal palette classes across 56 TS/TSX files. Two CI guards fail the build if one appears.                                          |
-| **No theme flash**         | A synchronous pre-paint script resolves light, dark or system before first paint, and is ready for a CSP SHA-256 hash.                  |
-| **Fast by default**        | All 10 routes are statically prerendered; 103 kB of shared first-load JS.                                                               |
-| **Accessible primitives**  | 23 UI primitives built on Headless UI and React Aria, with visible focus rings and `prefers-reduced-motion` support.                    |
-| **Safe content pipeline**  | Blog Markdown is rendered at build time and passed through `rehype-sanitize`.                                                           |
-| **Clean dependency audit** | `npm audit`: 0 known vulnerabilities (December 2026), without a breaking framework upgrade.                                             |
-| **Zero-config onboarding** | Runs with `npm install && npm run dev`; no environment variables needed.                                                                |
 
 ## Tech stack
 
@@ -63,30 +40,6 @@ The starter ships **without** a backend on purpose: code nobody needs yet only g
 | [testing.md](docs/agents/testing.md)             | Co-located tests and a chainable Supabase mock for API routes                                                                                                                        |
 | [design-system.md](docs/agents/design-system.md) | Token contract, CI guards, inventory of the primitives                                                                                                                               |
 
-## Key technical decisions
-
-1. **Semantic tokens over palette classes, enforced by CI.** Components say `bg-surface` and `text-ink-muted`, never a raw palette color. A convention that isn't enforced decays, so two `grep` guards in CI fail the build on any literal color.
-2. **Theme resolved before first paint.** A small inline script in `<head>` reads the saved preference and sets the theme class synchronously. That is the only reliable way to avoid a flash on static pages. When a CSP is added it is allowed **by SHA-256 hash, not a nonce**: a nonce must be unique per response, which a prerendered page can't provide.
-3. **Light and dark are two maps over one set of ramps.** `theme.css` has three sections: raw color ramps, the light semantic map and the dark semantic map. Components almost never need `dark:` variants; the tokens flip underneath them.
-4. **Elevation changes mechanism between modes.** Dark mode elevates with fill (brighter surfaces), light mode with shadow, because a shadow on near-black is invisible. Using one token set for both kept components mode-agnostic.
-5. **Static-first content.** The blog reads Markdown from `content/` at build time (`generateStaticParams`), so there is no CMS or database until one is needed.
-6. **One source of truth for the type scale.** `--text-*: initial` deletes Tailwind's stock scale, so the scale declared in `theme.css` is the only one in use.
-7. **Documented trade-offs instead of hidden ones.** These are deliberate:
-   - The navbar stays a dark island in both modes, so it reads over any media.
-   - `theme-color` lags one frame on a manual toggle.
-   - `ink-faint` is below AA contrast and reserved for placeholder and disabled text only.
-
-## My role
-
-I was the sole developer. I designed and built the product this starter came from, and extracted, generalized and documented this foundation from it:
-
-- **Design-system architecture:** the three-section token contract, semantic naming, the light/dark mapping, the CI guards.
-- **Theming runtime:** the pre-paint script, the `ThemeToggle`, and keeping `<meta name="theme-color">` in sync with the theme.
-- **Accessible primitives:** Button (a discriminated union of `<Link>` and `<button>`), Field, Select, Checkbox, NumberInput, Pagination and the rest, plus the `/kitchen-sink` regression page.
-- **Content, testing and delivery:** the sanitized Markdown blog, the Vitest suite, and the CI pipeline (guards → format → lint → test → build).
-- **Backend playbook:** the `docs/agents/` patterns, distilled from running the production app.
-
-Some layout and motion components are adapted from a third-party template and re-tokenized. See [Credits](#credits--license).
 
 ## Getting started
 
