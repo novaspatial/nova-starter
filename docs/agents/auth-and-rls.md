@@ -132,6 +132,6 @@ create trigger status_fence
   execute function public.enforce_status_fence();
 ```
 
-Keep the family uniform: every fence uses this exact escape-hatch pair (`auth.uid() IS NULL` for service, a profile-role check for admins) and the `42501` errcode, so a fence is recognizable at a glance and testable the same way. Note `security definer` is also what lets the function subquery `profiles` when the fence sits *on* a table that `profiles` policies reference — a plain policy there would recurse (`42P17`).
+Keep the family uniform: every fence uses this exact escape-hatch pair (`auth.uid() IS NULL` for service, a profile-role check for admins) and the `42501` errcode, so a fence is recognizable at a glance and testable the same way. Note `security definer` is also what lets the function subquery `profiles` when the fence sits _on_ a table that `profiles` policies reference — a plain policy there would recurse (`42P17`).
 
 > **Not wired in this template — implement when needed.** The starter has no auth, no `src/lib/auth/`, and no migrations. When you add Supabase auth: create the guard module above, gate every page and handler with it, write RLS policies in the same migration as each table, and add fences for any rule a policy can't express.

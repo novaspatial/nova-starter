@@ -1,0 +1,20 @@
+Copyright (c) 2026 Onur. All rights reserved.
+
+This repository is made publicly available for viewing and evaluation only.
+No license is granted to copy, modify, distribute, sublicense, or use this
+code, in whole or in part, beyond the rights GitHub's Terms of Service grant
+to view and fork public repositories.
+
+Third-party material
+--------------------
+
+- Portions of the layout and motion components (including GridPattern,
+  GrayscaleTransitionImage, FadeIn, Border, StatList, PageLinks, Container,
+  and RootLayout) are adapted from the Tailwind Plus "Studio" template,
+  (c) Tailwind Labs Inc. They remain subject to Tailwind Labs' license terms,
+  and nothing in this repository grants any rights to them.
+
+- src/fonts/Mona-Sans.var.woff2 is Mona Sans, (c) 2022 The Mona Sans Project
+  Authors, licensed under the SIL Open Font License 1.1 (src/fonts/OFL.txt).
+
+- npm dependencies are licensed under their own terms.

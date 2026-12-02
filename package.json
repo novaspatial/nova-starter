@@ -1,13 +1,17 @@
 {
   "name": "nova-starter",
   "version": "0.1.0",
+  "description": "Rebrandable Next.js 15 + React 19 + Tailwind v4 starter with a CI-enforced semantic design-token system.",
+  "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "vitest"
+    "test": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
@@ -45,8 +49,11 @@
     "prettier-plugin-tailwindcss": "^0.7.1",
     "vitest": "^4.0.18"
   },
+  "overrides": {
+    "postcss": "^8.5.34"
+  },
   "engines": {
-    "node": ">=20 <21"
+    "node": ">=22"
   },
   "browserslist": "defaults, not ie <= 11"
 }

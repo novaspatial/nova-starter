@@ -39,7 +39,7 @@ A match in either fails the build. The greps are the enforcement floor, not the 
 - **`brand-text` crosses the ramp between modes** (dark rung on light, light rung on dark) — use it for brand-colored text; `brand` is for fills and strokes.
 - **Status colors** (`danger`, `success`, `warning`) each pair with a `-tint` background; combine as `bg-danger-tint text-danger ring-1 ring-danger/20`.
 - **`focus`** is the outline color for `focus-visible:outline-focus` — every interactive primitive uses it.
-- `dark:` variants are rarely needed; the tokens flip. Reach for `dark:` only when the *structure* differs between modes, not the color.
+- `dark:` variants are rarely needed; the tokens flip. Reach for `dark:` only when the _structure_ differs between modes, not the color.
 
 ## Primitive inventory (`src/components/ui/`)
 

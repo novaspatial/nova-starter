@@ -12,12 +12,12 @@ Most starters make you rebrand with find-and-replace. You grep for `violet`, dis
 The file is split into three sections, and the split is the whole trick:
 
 1. **Raw ramps** — a brand ramp, an accent ramp, and a neutral ramp, each a
-   run of literal hex values. These are the *only* literal colors in the
+   run of literal hex values. These are the _only_ literal colors in the
    repository.
 2. **The light semantic map** — a `@theme` block where every value is a
    `var()` pointing into section 1. This is what generates utilities like
    `bg-surface` and `text-ink-muted`.
-3. **The dark semantic map** — a `.dark` block with the *same names* bound to
+3. **The dark semantic map** — a `.dark` block with the _same names_ bound to
    different rungs of the same ramps. Flip the class on `<html>` and every
    utility follows automatically.
 
@@ -25,7 +25,7 @@ The file is split into three sections, and the split is the whole trick:
 > section 1. That rule is what keeps the rebrand a one-file operation — and
 > CI enforces it.
 
-Because sections 2 and 3 only ever *reference* the ramps, they are theme
+Because sections 2 and 3 only ever _reference_ the ramps, they are theme
 logic, not brand data. You should never need to touch them.
 
 ## Step by step
@@ -61,11 +61,11 @@ Here is the entire diff surface of a rebrand to, say, a blue brand:
 
 ### What each ramp is for
 
-| Ramp                | Default | What it drives                              |
-| ------------------- | ------- | ------------------------------------------- |
-| `--color-brand-*`   | Violet  | CTAs, focus rings, links, glows, shadows    |
-| `--color-accent-*`  | Purple  | Gradient second stop, background mesh       |
-| `--color-neutral-*` | Zinc    | Canvas, surfaces, hairlines, ink            |
+| Ramp                | Default | What it drives                           |
+| ------------------- | ------- | ---------------------------------------- |
+| `--color-brand-*`   | Violet  | CTAs, focus rings, links, glows, shadows |
+| `--color-accent-*`  | Purple  | Gradient second stop, background mesh    |
+| `--color-neutral-*` | Zinc    | Canvas, surfaces, hairlines, ink         |
 
 ## What you never touch
 

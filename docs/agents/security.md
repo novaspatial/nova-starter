@@ -107,7 +107,7 @@ Ship the CSP as **`Content-Security-Policy-Report-Only`** first, with a report e
 
 This template renders an **inline script** in `<head>` (`themeInitScript` in `src/lib/theme.ts`) that must run synchronously before first paint — that is what prevents the theme flash, and it cannot be externalized or deferred. When you add a CSP, allow it **by SHA-256 hash**:
 
-- **Never a nonce.** The script is a build-time constant on statically rendered documents; a nonce must be unique per response, which a static document cannot provide. A fixed nonce is a lie the browser can't check — a fixed hash is exactly the guarantee you mean: *this* script and no other.
+- **Never a nonce.** The script is a build-time constant on statically rendered documents; a nonce must be unique per response, which a static document cannot provide. A fixed nonce is a lie the browser can't check — a fixed hash is exactly the guarantee you mean: _this_ script and no other.
 - **Never `'unsafe-inline'`.** That waives inline-script protection globally to admit one known script.
 
 Compute the hash from the exact script string and keep it next to the policy:

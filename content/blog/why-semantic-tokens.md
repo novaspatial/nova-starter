@@ -5,7 +5,7 @@ description: text-zinc-400 says what a color is. text-ink-subtle says what it is
 author: Acme Team
 ---
 
-Tailwind's literal palette is a great *ingredient* and a poor *vocabulary*. A class like `text-zinc-400` tells you exactly which pigment is on screen and nothing about whether it belongs there. This template's components never use the literal palette; they use a small set of semantic tokens, and everything pleasant about working in the codebase follows from that choice.
+Tailwind's literal palette is a great _ingredient_ and a poor _vocabulary_. A class like `text-zinc-400` tells you exactly which pigment is on screen and nothing about whether it belongs there. This template's components never use the literal palette; they use a small set of semantic tokens, and everything pleasant about working in the codebase follows from that choice.
 
 ## Naming the role, not the pigment
 
@@ -14,13 +14,13 @@ Every token in `theme.css` names a job. Text is **ink**, backgrounds are
 **canvas**. Once you know the vocabulary, a class list reads like a sentence
 instead of a paint inventory:
 
-| Literal class     | Semantic token     | Role it names               |
-| ----------------- | ------------------ | --------------------------- |
-| `text-zinc-400`   | `text-ink-subtle`  | Secondary text              |
-| `text-zinc-300`   | `text-ink-muted`   | Body copy                   |
-| `bg-white/5`      | `bg-surface`       | Raised card fill            |
-| `ring-white/10`   | `ring-hairline`    | Border, ring, divider       |
-| `text-violet-400` | `text-brand-text`  | Brand-colored copy          |
+| Literal class     | Semantic token    | Role it names         |
+| ----------------- | ----------------- | --------------------- |
+| `text-zinc-400`   | `text-ink-subtle` | Secondary text        |
+| `text-zinc-300`   | `text-ink-muted`  | Body copy             |
+| `bg-white/5`      | `bg-surface`      | Raised card fill      |
+| `ring-white/10`   | `ring-hairline`   | Border, ring, divider |
+| `text-violet-400` | `text-brand-text` | Brand-colored copy    |
 
 The roles also carry rules the raw palette can't express. `ink-faint`, for
 instance, sits below AA contrast for prose in light mode — so the token's
@@ -45,7 +45,7 @@ first, line by line:
 </p>
 ```
 
-The token version isn't just shorter — it's *correct by construction*. The
+The token version isn't just shorter — it's _correct by construction_. The
 light and dark values of `ink-muted` were chosen once, next to each other, in
 `theme.css`. They can't drift apart across a hundred call sites, and a
 component written today inherits both modes without its author thinking about
@@ -70,7 +70,7 @@ layers 2 and 3 don't.
 
 ### What review gets out of it
 
-- A literal palette class in a diff is *always* a finding — no judgment call,
+- A literal palette class in a diff is _always_ a finding — no judgment call,
   and simple enough that CI does it with a grep.
 - Contrast reasoning happens once per token, not once per usage.
 - New surfaces get a name and a pair of values before they get used, so the

@@ -43,7 +43,7 @@ export function Checkbox({ className, ...props }: CheckboxProps) {
         className={clsx(
           'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border transition',
           isActive
-            ? 'brand-gradient border-transparent text-ink-on-brand'
+            ? 'border-transparent brand-gradient text-ink-on-brand'
             : 'border-hairline-strong bg-transparent',
           isFocusVisible && 'ring-4 ring-focus/20',
           !isDisabled && !isActive && 'group-hover:border-brand',

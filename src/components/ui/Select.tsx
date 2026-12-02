@@ -60,7 +60,7 @@ export function Select<T extends string>({
             className="h-4 w-4 shrink-0 text-ink-subtle"
           />
         </ListboxButton>
-        <ListboxOptions className="absolute right-0 left-0 z-50 mt-2 max-h-72 overflow-auto rounded-xl bg-surface-popover p-1 text-sm shadow-popover ring-1 ring-hairline outline-none backdrop-blur">
+        <ListboxOptions className="absolute right-0 left-0 z-50 mt-2 max-h-72 overflow-auto rounded-xl bg-surface-popover p-1 text-sm shadow-popover ring-1 ring-hairline backdrop-blur outline-none">
           {options.map((option) => (
             <ListboxOption
               key={option.value}

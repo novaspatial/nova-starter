@@ -59,15 +59,15 @@ Vitest + jsdom + Testing Library; `globals: true` and jest-dom matchers via `vit
 
 ## Agent docs index
 
-| Doc | Teaches |
-| --- | --- |
+| Doc                            | Teaches                                                           |
+| ------------------------------ | ----------------------------------------------------------------- |
 | `docs/agents/design-system.md` | Token contract, guard greps, primitive inventory, `/kitchen-sink` |
-| `docs/agents/api-routes.md` | Handler shape, status-code vocabulary, `{ error }` bodies |
-| `docs/agents/auth-and-rls.md` | RLS-first authorization, guard union, `SECURITY DEFINER` fences |
-| `docs/agents/data-layer.md` | Three-client Supabase trust model |
-| `docs/agents/testing.md` | Vitest setup + the chainable Supabase mock |
-| `docs/agents/security.md` | CSP lever, header builder, middleware gate, theme-script hash |
-| `docs/agents/observability.md` | Thin error-reporting wrapper, DSN-gated no-op |
+| `docs/agents/api-routes.md`    | Handler shape, status-code vocabulary, `{ error }` bodies         |
+| `docs/agents/auth-and-rls.md`  | RLS-first authorization, guard union, `SECURITY DEFINER` fences   |
+| `docs/agents/data-layer.md`    | Three-client Supabase trust model                                 |
+| `docs/agents/testing.md`       | Vitest setup + the chainable Supabase mock                        |
+| `docs/agents/security.md`      | CSP lever, header builder, middleware gate, theme-script hash     |
+| `docs/agents/observability.md` | Thin error-reporting wrapper, DSN-gated no-op                     |
 
 ## Deliberate residuals — decisions, not bugs
 

@@ -4,13 +4,13 @@ The three-client Supabase trust model, distilled from a production app on this s
 
 ## The trust model
 
-| Client | Key | RLS | Use for |
-| --- | --- | --- | --- |
-| **Browser** | publishable | applies | Client components only |
-| **Server (cookie-bound)** | publishable + session cookie | applies | Route handlers, server components — anything acting *as the signed-in user* |
-| **Service** | service-role secret | **bypassed** | Sessionless system writes only: webhooks, cron jobs, writes whose authority is a verified external fact rather than a user session |
+| Client                    | Key                          | RLS          | Use for                                                                                                                            |
+| ------------------------- | ---------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Browser**               | publishable                  | applies      | Client components only                                                                                                             |
+| **Server (cookie-bound)** | publishable + session cookie | applies      | Route handlers, server components — anything acting _as the signed-in user_                                                        |
+| **Service**               | service-role secret          | **bypassed** | Sessionless system writes only: webhooks, cron jobs, writes whose authority is a verified external fact rather than a user session |
 
-The decision rule: *whose authority is this operation?* If it's the user's, use a cookie-bound client so RLS applies and the database enforces the floor. If it's the system's (a signature-verified webhook, a cron with its own bearer secret), use the service client — and treat every such call site as security-sensitive, because nothing downstream will check anything.
+The decision rule: _whose authority is this operation?_ If it's the user's, use a cookie-bound client so RLS applies and the database enforces the floor. If it's the system's (a signature-verified webhook, a cron with its own bearer secret), use the service client — and treat every such call site as security-sensitive, because nothing downstream will check anything.
 
 ## Browser client — null-degrade
 
@@ -66,7 +66,7 @@ export async function createClient() {
 }
 ```
 
-The `setAll` try/catch is load-bearing: server components may *read* cookies but cannot *write* them, and the Supabase SSR client calls `setAll` on token refresh regardless of context. The middleware (see `security.md`) is what actually persists refreshed session cookies — this catch just keeps server components from crashing on the attempt.
+The `setAll` try/catch is load-bearing: server components may _read_ cookies but cannot _write_ them, and the Supabase SSR client calls `setAll` on token refresh regardless of context. The middleware (see `security.md`) is what actually persists refreshed session cookies — this catch just keeps server components from crashing on the attempt.
 
 Note the middleware builds its **own** `createServerClient` over the request/response cookie pair, because `next/headers` is unavailable there.
 

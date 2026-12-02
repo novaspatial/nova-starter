@@ -67,7 +67,7 @@ function TimelineStep({
         <div className="absolute top-0 left-1/2 hidden h-full w-px -translate-x-1/2 bg-linear-to-b from-hairline-strong via-hairline to-hairline-strong lg:block" />
 
         {/* Number circle */}
-        <div className="brand-gradient-soft absolute top-2 left-1/2 z-10 flex size-7 -translate-x-1/2 items-center justify-center rounded-full text-[10px] font-bold text-ink-on-brand ring-1 ring-brand-ring transition-all duration-300 group-hover:scale-110 group-hover:ring-brand-ring-hover sm:top-4 sm:size-10 sm:text-sm lg:top-6 3xl:size-12 3xl:text-base">
+        <div className="absolute top-2 left-1/2 z-10 flex size-7 -translate-x-1/2 items-center justify-center rounded-full brand-gradient-soft text-[10px] font-bold text-ink-on-brand ring-1 ring-brand-ring transition-all duration-300 group-hover:scale-110 group-hover:ring-brand-ring-hover sm:top-4 sm:size-10 sm:text-sm lg:top-6 3xl:size-12 3xl:text-base">
           {step.number}
         </div>
 
@@ -78,7 +78,7 @@ function TimelineStep({
             isEven ? 'lg:pr-12 xl:pr-16' : 'lg:ml-auto lg:pl-12 xl:pl-16',
           )}
         >
-          <div className="group glass min-w-0 rounded-lg p-2.5 ring-1 ring-hairline transition-all duration-300 hover:-translate-y-1 hover:bg-surface-hover hover:shadow-lift hover:ring-hairline-strong sm:rounded-xl sm:p-5 3xl:p-6">
+          <div className="group min-w-0 rounded-lg glass p-2.5 ring-1 ring-hairline transition-all duration-300 hover:-translate-y-1 hover:bg-surface-hover hover:shadow-lift hover:ring-hairline-strong sm:rounded-xl sm:p-5 3xl:p-6">
             {/* Header row: title + icon */}
             <div className="relative min-w-0 sm:flex sm:items-center sm:justify-between sm:gap-3">
               <h3 className="min-w-0 truncate text-center font-display text-xs font-semibold text-ink sm:text-left sm:text-lg 3xl:text-xl">
@@ -103,7 +103,11 @@ function TimelineStep({
 export function Steps() {
   return (
     <Section id="how-it-works" gap="y">
-      <SectionHeader eyebrow={header.eyebrow} title={header.title} align="center">
+      <SectionHeader
+        eyebrow={header.eyebrow}
+        title={header.title}
+        align="center"
+      >
         {header.lede}
       </SectionHeader>
 

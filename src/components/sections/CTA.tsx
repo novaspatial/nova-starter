@@ -14,7 +14,7 @@ export function CTA() {
   return (
     <Section>
       <FadeIn>
-        <div className="brand-gradient animate-gradient-shimmer rounded-4xl bg-[length:200%_auto] px-6 py-16 text-center sm:py-24">
+        <div className="animate-gradient-shimmer rounded-4xl brand-gradient bg-[length:200%_auto] px-6 py-16 text-center sm:py-24">
           <h2 className="font-display text-3xl font-medium tracking-tight text-balance text-ink-on-brand sm:text-4xl lg:text-5xl">
             {cta.title}
           </h2>

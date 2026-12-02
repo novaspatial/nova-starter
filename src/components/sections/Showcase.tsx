@@ -57,7 +57,7 @@ function StatRow({ label, value, pct }: (typeof panelStats)[number]) {
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-sunken">
         <div
-          className="brand-gradient h-full rounded-full"
+          className="h-full rounded-full brand-gradient"
           style={{ width: `${pct}%` }}
         />
       </div>

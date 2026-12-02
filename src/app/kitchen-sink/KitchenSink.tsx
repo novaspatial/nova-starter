@@ -187,7 +187,11 @@ export function KitchenSink() {
       </Section>
 
       <Section id="colors">
-        <SectionHeader eyebrow="Tokens" title="Semantic color swatches" size="sm">
+        <SectionHeader
+          eyebrow="Tokens"
+          title="Semantic color swatches"
+          size="sm"
+        >
           Each swatch is the token utility itself — if a rename breaks a class,
           it breaks here first.
         </SectionHeader>
@@ -367,7 +371,11 @@ export function KitchenSink() {
               <span className="w-24 shrink-0 font-mono text-xs text-ink-subtle">
                 {variant}
               </span>
-              <IconButton label={`Add (${variant})`} size="xs" variant={variant}>
+              <IconButton
+                label={`Add (${variant})`}
+                size="xs"
+                variant={variant}
+              >
                 <Plus className="size-3" />
               </IconButton>
               <IconButton
@@ -658,7 +666,7 @@ export function KitchenSink() {
           </div>
           <div className="rounded-2xl bg-surface p-6 ring-1 ring-hairline">
             <DemoLabel>animate-gradient-shimmer pill</DemoLabel>
-            <span className="brand-gradient mt-4 inline-flex animate-gradient-shimmer rounded-full bg-[length:200%_auto] px-4 py-1.5 text-sm font-semibold text-ink-on-brand">
+            <span className="mt-4 inline-flex animate-gradient-shimmer rounded-full brand-gradient bg-[length:200%_auto] px-4 py-1.5 text-sm font-semibold text-ink-on-brand">
               Shimmer pill
             </span>
           </div>
