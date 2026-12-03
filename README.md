@@ -74,15 +74,6 @@ docs/agents/             Backend and design-system pattern library (table above)
 docs/screenshots/        Images used in this README
 ```
 
-### Rebranding
-
-1. Replace the brand, accent and neutral color scales in **section 1** of `src/styles/theme.css`. Nothing else in that file changes.
-2. If the neutral scale changed, update `THEME_COLOR_LIGHT` and `THEME_COLOR_DARK` in `src/lib/theme.ts`.
-3. Rename the brand: `SITE_NAME` in `src/lib/site.ts`, and the wordmark in `src/components/ui/Logo.tsx`.
-4. Open `/kitchen-sink` in both themes. Every primitive renders there, so anything wrong shows up there first.
-
-<p align="center"><img alt="Kitchen sink — every Button variant and size" src="docs/screenshots/kitchen-sink.png" width="720"></p>
-
 ## Credits & license
 
 - Some layout and motion components, including `GridPattern`, `GrayscaleTransitionImage`, `FadeIn`, `Border`, `StatList`, `PageLinks`, `Container` and `RootLayout`, are adapted from the [Tailwind Plus](https://tailwindcss.com/plus) "Studio" template by Tailwind Labs. They remain subject to Tailwind Labs' license terms.
