@@ -2,14 +2,9 @@
 
 [![CI](https://github.com/novaspatial/nova-starter/actions/workflows/main.yml/badge.svg)](https://github.com/novaspatial/nova-starter/actions/workflows/main.yml)
 
-**A production-grade Next.js 15 foundation I extracted from a full-stack app I built: one-file rebranding, flash-free light/dark theming, accessible UI primitives, and a documented playbook for the backend layer (Supabase, RLS, API routes, CSP).**
+**A production-grade Next.js 15 foundation: one-file rebranding, flash-free light/dark theming, accessible UI primitives, and a documented playbook for the backend layer (Supabase, RLS, API routes, CSP).**
 
-**Live demo:** _coming soon_ <!-- TODO: deploy (zero env vars needed) and paste the URL here -->
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/landing-dark.png">
-  <img alt="Landing page — the screenshot follows your GitHub theme, light or dark" src="docs/screenshots/landing-light.png">
-</picture>
+**Live demo:** https://novastudiosca.vercel.app/
 
 ---
 
@@ -27,8 +22,6 @@
 | Backend (documented) | Supabase (Postgres + RLS), App Router API routes, CSP headers, middleware auth, error reporting |
 
 ## Full-stack architecture
-
-The starter ships **without** a backend on purpose: code nobody needs yet only gets out of date. The backend architecture from the production app is captured in [`docs/agents/`](docs/agents/). Each document is a pattern, a reference implementation and a "not wired yet" marker, written so a developer or a coding agent can add the layer without inventing an architecture:
 
 | Doc                                              | What it decides                                                                                                                                                                      |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
